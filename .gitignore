@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+data/*.db
+data/*.db-*
+public/uploads/*
+!public/uploads/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

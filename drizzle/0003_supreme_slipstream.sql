@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `made_by_her` integer DEFAULT false NOT NULL;

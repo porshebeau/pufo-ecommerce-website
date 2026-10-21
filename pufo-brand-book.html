@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUFO Brand Book — Robots Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       PUFO POP DOODLE PALETTE — Brand Book Edition 2026
+       Sampled from the brand moodboard (27 Sep 2026). Flat
+       saturated blocks, black linework, squiggles. Mirrors
+       src/app/globals.css — keep the two in sync.
+       ============================================================ */
+    :root {
+      --paper:       #F2F0EA;  /* page base */
+      --beige:       #F5E6C4;  /* "teen talk" beige */
+      --grey:        #E2E0DA;  /* neutral surfaces */
+      --ink:         #121014;  /* text, linework, buttons */
+      --lime:        #B7F013;  /* signature */
+      --green:       #1DB256;
+      --yellow:      #FFE02E;
+      --orange:      #FF8A1F;
+      --coral:       #F4745A;
+      --pink:        #FF2E93;  /* logo PU */
+      --bubblegum:   #F48FD6;
+      --violet:      #6D3DEB;
+      --blue:        #3348FF;
+      --cyan:        #1ED4EC;
+      --lime-soft:   #E3FA9E;
+      --pink-soft:   #FFC6E2;
+      --yellow-soft: #FFF3A3;
+      --cyan-soft:   #B5F0F8;
+      --violet-soft: #D8CBFF;
+      --coral-soft:  #FCCABB;
+      --error:       #B3134F;
+
+      --ff-display:    'Syne', sans-serif;
+      --ff-ed:         'Fraunces', serif;
+      --ff-voice:      'Dancing Script', cursive;
+      --ff-body:       'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    .bb-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242,240,234,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(18,16,20,0.08);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .bb-nav-logo { font-family: var(--ff-display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.03em; text-transform: uppercase; }
+    .bb-nav-links { display: flex; gap: 1.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+    .bb-nav-links a { color: rgba(18,16,20,0.72); text-decoration: none; transition: color 0.18s; }
+    .bb-nav-links a:hover { color: var(--ink); }
+    .bb-edition { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(18,16,20,0.72); }
+    @media (max-width: 760px) { .bb-nav-links, .bb-edition { display: none; } }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 0; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
+    .s-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(18,16,20,0.72); margin-bottom: 1rem; }
+    .s-h { font-family: var(--ff-display); font-weight: 800; font-size: clamp(2.5rem,5vw,4.5rem); letter-spacing: -0.06em; line-height: 0.95; margin-bottom: 1.5rem; }
+    .s-sub { font-size: 1.1rem; color: rgba(18,16,20,0.72); line-height: 1.65; max-width: 56ch; }
+    .rule { height: 1px; background: rgba(18,16,20,0.08); margin: 3rem 0; }
+
+    /* ── COVER ── */
+    .cover {
+      min-height: 100vh;
+      background: var(--lime);
+      color: var(--ink);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+      padding: 4rem 2rem;
+    }
+    .cover-pill { position: absolute; border-radius: 100px; }
+    .cover-blob { position: absolute; right: -80px; bottom: -90px; width: clamp(220px, 32vw, 420px); aspect-ratio: 1; background: var(--pink); border-radius: 67% 33% 41% 59% / 47% 63% 37% 53%; }
+    .cover-logo { width: min(640px, 80vw); height: auto; position: relative; z-index: 2; }
+    .cover-sub { font-family: var(--ff-ed); font-style: italic; font-size: clamp(1.2rem,3vw,2rem); font-weight: 300; margin-top: 1.5rem; position: relative; z-index: 2; }
+    .cover-pillars { display: flex; gap: 1.5rem; margin-top: 2.5rem; position: relative; z-index: 2; }
+    .cover-pillar { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .cover-dot { opacity: 0.6; }
+    .cover-year { position: absolute; bottom: 2rem; left: 2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; z-index: 2; }
+
+    /* ── DOODLES ── */
+    .doodle { position: absolute; pointer-events: none; z-index: 1; }
+    .scribble { position: relative; display: inline-block; white-space: nowrap; }
+    .scribble-line { position: absolute; left: -3%; width: 106%; bottom: -0.14em; height: 0.3em; overflow: visible; }
+    .doodle-specimen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 1rem; }
+    .doodle-specimen > div { background: var(--paper); border-radius: 16px; aspect-ratio: 1; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding: 0.5rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .doodle-specimen .doodle { position: absolute; inset: 18% 18% 30%; width: 64%; height: 52%; }
+    @media (max-width: 760px) { .doodle-specimen { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ── GRID LAYOUT AIDS ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .four-col { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    @media (max-width: 760px) { .two-col, .three-col, .four-col { grid-template-columns: 1fr; } }
+
+    /* ── CARDS ── */
+    .card { background: #fff; border: 1px solid rgba(18,16,20,0.07); border-radius: 20px; padding: 1.5rem; }
+    .card-dark { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 1.5rem; }
+    .card h3 { font-family: var(--ff-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .card p { color: rgba(18,16,20,0.72); font-size: 0.9rem; line-height: 1.6; }
+    .card-dark p { color: rgba(242,240,234,0.78); }
+
+    /* ── COLOUR SWATCHES ── */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .swatch { border-radius: 16px; overflow: hidden; border: 1px solid rgba(18,16,20,0.06); }
+    .swatch-color { height: 80px; }
+    .swatch-info { padding: 0.75rem; background: #fff; }
+    .swatch-name { font-family: var(--ff-display); font-weight: 700; font-size: 0.78rem; letter-spacing: -0.01em; margin-bottom: 2px; }
+    .swatch-hex { font-family: monospace; font-size: 0.72rem; color: rgba(18,16,20,0.72); }
+    .swatch-pantone { font-size: 0.65rem; color: rgba(18,16,20,0.72); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+    /* ── TYPOGRAPHY SPECIMENS ── */
+    .type-row { padding: 1.5rem 0; border-bottom: 1px solid rgba(18,16,20,0.06); }
+    .type-meta { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(18,16,20,0.72); margin-bottom: 0.75rem; }
+
+    /* ── LOGO SECTION ── */
+    .logo-stage {
+      background: var(--paper);
+      border-radius: 24px;
+      border: 1px solid rgba(18,16,20,0.08);
+      padding: 3rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-stage-dark {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-art { width: min(420px, 100%); height: auto; }
+    .logo-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 500; margin: 0 6px 6px 0; }
+    .logo-chip i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(18,16,20,0.12); }
+
+    /* ── PRINCIPLE CARDS ── */
+    .principle { padding: 1.25rem; border-left: 3px solid var(--violet-soft); margin-bottom: 1rem; background: #fff; border-radius: 0 12px 12px 0; }
+    .principle h4 { font-family: var(--ff-display); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .principle p { font-size: 0.875rem; color: rgba(18,16,20,0.72); line-height: 1.55; }
+
+    /* ── COMPOSITION DEMO ── */
+    .comp-demo {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .comp-demo-inner { text-align: center; position: relative; z-index: 2; }
+
+    /* ── GRID DIAGRAM ── */
+    .grid-demo { background: #fff; border-radius: 20px; padding: 2rem; border: 1px solid rgba(18,16,20,0.07); }
+    .grid-row { display: flex; gap: 4px; margin-bottom: 4px; }
+    .grid-col { height: 32px; border-radius: 4px; flex: 1; }
+    .grid-col.active { background: var(--violet); opacity: 0.6; }
+    .grid-col.gutter { background: rgba(18,16,20,0.04); }
+
+    /* ── MOCKUP CARDS ── */
+    .mockup-frame {
+      background: var(--grey);
+      border-radius: 24px;
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .mockup-shirt {
+      width: 70%; aspect-ratio: 1/1;
+      background: var(--paper);
+      border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(18,16,20,0.12);
+    }
+
+    /* ── FRAMEWORK CARDS ── */
+    .framework-quote {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .framework-quote blockquote {
+      font-family: var(--ff-ed);
+      font-style: italic;
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+    .framework-quote cite { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.45; font-style: normal; }
+
+    /* ── PACKAGING SYSTEM ── */
+    .pack-stack {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .pack-layer {
+      height: 48px; border-radius: 12px;
+      display: flex; align-items: center; padding: 0 1.25rem;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ── PAGE CHAPTER DIVIDER ── */
+    .chapter {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 5rem 0 3rem;
+    }
+    .chapter-num {
+      font-family: var(--ff-display); font-weight: 800;
+      font-size: 5rem; letter-spacing: -0.08em; line-height: 1;
+      color: rgba(18,16,20,0.06);
+    }
+    .chapter-title {
+      font-family: var(--ff-display); font-weight: 800;
+      font-size: 2rem; letter-spacing: -0.05em;
+    }
+
+    /* ── VOICE TABLE ── */
+    table { width: 100%; border-collapse: collapse; }
+    th { font-family: var(--ff-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(18,16,20,0.72); padding: 0.75rem 1rem; border-bottom: 1px solid rgba(18,16,20,0.08); text-align: left; }
+    td { font-size: 0.875rem; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(18,16,20,0.04); color: rgba(18,16,20,0.75); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── COLOUR THEORY WHEEL ── */
+    .colour-theory-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.75rem 0; }
+    .ct-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(18,16,20,0.08); }
+
+    /* ── FOOTER ── */
+    .bb-footer {
+      position: relative; overflow: hidden;
+      background: var(--violet);
+      color: var(--paper);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .bb-footer-mark { width: min(360px, 70vw); height: auto; margin: 0 auto 1.5rem; display: block; }
+    .bb-footer-xo { font-family: var(--ff-voice); font-size: 3rem; }
+    .bb-footer-line { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="bb-nav">
+  <div class="bb-nav-logo">PUFO Brand Book</div>
+  <div class="bb-nav-links">
+    <a href="#foundations">Foundations</a>
+    <a href="#colour">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#principles">Principles</a>
+    <a href="#motifs">Doodles</a>
+    <a href="#voice">Voice</a>
+    <a href="#robots">Robots</a>
+    <a href="#packaging">Packaging</a>
+  </div>
+  <div class="bb-edition">Robots Edition · 2026</div>
+</nav>
+
+<!-- ============================================================
+     COVER
+     ============================================================ -->
+<section class="cover" id="cover">
+  <div class="cover-blob" aria-hidden="true"></div>
+  <div class="cover-pill" style="width:18px;height:32px;left:8%;top:12%;background:var(--pink);"></div>
+  <div class="cover-pill" style="width:18px;height:32px;left:18%;top:20%;background:var(--violet);"></div>
+  <div class="cover-pill" style="width:18px;height:32px;right:12%;top:14%;background:var(--orange);"></div>
+  <div class="cover-pill" style="width:14px;height:26px;right:22%;top:26%;background:var(--cyan);"></div>
+  <svg class="doodle" style="left:0;right:0;bottom:4%;width:100%;height:50%;" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><path d="M-40 330 C 90 360 170 250 250 230 C 340 208 380 300 320 330 C 260 360 230 250 310 180 C 400 100 520 170 560 250 C 600 330 700 330 720 250 C 740 170 660 130 640 190 C 620 250 720 300 820 250 C 930 195 960 90 1060 110 C 1140 126 1150 210 1240 190" stroke="#6D3DEB" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="doodle" style="left:14%;top:38%;width:clamp(56px,7vw,96px);" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M43.0 32.0L61.0 32.0M44.6 38.1L58.1 44.6M38.9 40.6L50.1 54.7M35.1 45.6L38.5 60.3M29.6 42.7L25.5 60.3M23.3 42.9L13.9 54.7M22.1 36.8L5.9 44.6M18.0 32.0L3.0 32.0M22.1 27.2L5.9 19.4M23.3 21.1L13.9 9.3M29.6 21.3L25.5 3.7M35.1 18.4L38.5 3.7M38.9 23.4L50.1 9.3M44.6 25.9L58.1 19.4" stroke="#FF2E93" stroke-width="3.5" stroke-linecap="round"/></svg>
+  <svg class="doodle" style="right:16%;top:40%;width:clamp(24px,3vw,40px);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#121014"/></svg>
+  <svg class="doodle" style="right:12%;top:50%;width:clamp(14px,1.6vw,22px);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#121014"/></svg>
+  <img class="cover-logo" src="public/brand/pufo-logo.svg" alt="PUFO" />
+  <div class="cover-sub">joy, given shape.</div>
+  <div class="cover-pillars">
+    <span class="cover-pillar">Play</span>
+    <span class="cover-dot">·</span>
+    <span class="cover-pillar">Craft</span>
+    <span class="cover-dot">·</span>
+    <span class="cover-pillar">Company</span>
+  </div>
+  <div class="cover-year">Brand Book · Pop Doodle · Robots Edition · Oct 2026</div>
+</section>
+
+<!-- ============================================================
+     01 — REFERENCE FRAMEWORK
+     ============================================================ -->
+<section id="foundations">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">01</div><div><div class="s-eyebrow">Reference frameworks</div><div class="chapter-title">Don Norman + Marty Neumeier</div></div></div>
+
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div class="framework-quote">
+        <blockquote>"Good design is actually a lot harder to notice than poor design, in part because good designs fit our needs so well that the design is invisible."</blockquote>
+        <cite>Don Norman · The Design of Everyday Things</cite>
+      </div>
+      <div class="framework-quote">
+        <blockquote>"A brand is a person's gut feeling about a product, service, or organization. It's not what you say it is — it's what they say it is."</blockquote>
+        <cite>Marty Neumeier · The Brand Gap</cite>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-bottom:2rem;">
+      <div class="card">
+        <h3>Norman's 6 Principles</h3>
+        <p><strong>Affordance</strong> — Products signal their use. A robot with a waving arm invites a hello. <strong>Signifiers</strong> — Arch framing signals emotional arrival. <strong>Feedback</strong> — The "Xo" confirms the message landed. <strong>Conceptual model</strong> — A robot as a small companion: named, cheerful, always on duty. <strong>Mapping</strong> — Colour maps to mood (lime → energy, cyan → refresh, violet → the big moment). <strong>Constraints</strong> — Only what the moment needs; nothing extra.</p>
+      </div>
+      <div class="card">
+        <h3>Neumeier's 5 Disciplines</h3>
+        <p><strong>Differentiate</strong> — 3D-printed robots with names and moods, designed and printed in India. <strong>Collaborate</strong> — Three-voice type system invites co-creation. <strong>Innovate</strong> — Composition grammar as replicable creative code. <strong>Validate</strong> — Play · Craft · Company is tested on every new character before it goes to print. <strong>Cultivate</strong> — Brand grows through desk photos, collecting the crew and corporate gifting.</p>
+      </div>
+      <div class="card">
+        <h3>Charisma Test</h3>
+        <p>Neumeier's charisma test: a brand has charisma when it is the only answer to a felt need. <br/><br/>PUFO's answer: <em>"A tiny character with a name that makes an ordinary desk feel like yours."</em> Generic 3D-print shops sell objects; PUFO sells characters: named robots + a loud doodle brand + gift-ready packaging, together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 — BRAND FOUNDATIONS
+     ============================================================ -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">02</div><div><div class="s-eyebrow">Brand foundations</div><div class="chapter-title">Purpose, Pillars, Promise</div></div></div>
+
+    <div class="two-col">
+      <div>
+        <div class="s-eyebrow">Brand purpose</div>
+        <p class="s-h" style="font-size:clamp(2rem,4vw,3.5rem);">To make the everyday a little more fun to look at.</p>
+        <div class="rule"></div>
+        <div class="s-eyebrow" style="margin-bottom:0.75rem;">Three pillars</div>
+        <div class="principle"><h4>Play</h4><p>Joy does not need a reason. Some things exist just to make you grin, and that is reason enough to make them.</p></div>
+        <div class="principle" style="border-color:var(--orange);"><h4>Craft</h4><p>Sketched, modelled and printed layer by layer, then finished by hand. The print lines are a fingerprint, not a flaw.</p></div>
+        <div class="principle" style="border-color:var(--cyan);"><h4>Company</h4><p>A little robot on the desk is someone to say hi to on a long day. That is the whole job.</p></div>
+      </div>
+      <div>
+        <div class="card-dark" style="margin-bottom:1.5rem;">
+          <div style="font-family:var(--ff-ed);font-style:italic;font-size:1.3rem;font-weight:300;line-height:1.5;margin-bottom:1rem;">"Every PUFO is sketched, printed layer by layer and finished by hand, so a little joy can sit on your desk. Look after it — it's yours now."</div>
+          <div style="font-family:var(--ff-voice);font-size:2rem;opacity:0.65;">Xo</div>
+          <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;opacity:0.35;margin-top:1rem;">Canonical brand promise</div>
+        </div>
+        <div class="card">
+          <h3>Brand personality</h3>
+          <p>Playful · Curious · Warm · Maker-proud · Modern joy. PUFO speaks like the friend who makes things: a bit nerdy about how it's built, mostly delighted that it exists, and never makes a big deal of it.</p>
+        </div>
+        <div class="card" style="margin-top:1.5rem;background:var(--yellow);border-color:transparent;">
+          <h3>Made by her</h3>
+          <p style="color:var(--ink);">Our crochet flowers are handmade by single mothers and rural women in India. Every product with crochet in it carries this line, word for word:</p>
+          <p style="color:var(--ink);background:var(--pink-soft);border-radius:12px;padding:0.6rem 0.8rem;margin-top:0.75rem;"><strong>Made by her.</strong> Includes crochet flowers made by single mothers and rural women in India, helping them become independent.</p>
+          <p style="color:var(--ink);margin-top:0.75rem;font-size:0.85rem;">It is a public promise, so it is never paraphrased and never stretched: it lives only on crochet products, in the "Made by her" subsection of corporate gifting, and never on robots or prints. No percentages or figures unless they are confirmed. The site reads the wording from one place (<code>site.madeByHer</code>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 — LOGO SYSTEM
+     ============================================================ -->
+<section>
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">03</div><div><div class="s-eyebrow">Logo system</div><div class="chapter-title">Wordmark, Lockups &amp; Symbol</div></div></div>
+
+    <div class="s-eyebrow" style="margin-bottom:0.5rem;">Horizontal wordmark</div>
+    <p style="font-size:0.9rem;color:rgba(18,16,20,0.72);margin-bottom:0.75rem;">The default. Header, footer, desktop hero, emails, labels, merch.</p>
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div class="logo-stage"><img class="logo-art" style="max-width:420px" src="public/brand/pufo-logo.svg" alt="PUFO horizontal wordmark, light-background version" /></div>
+      <div class="logo-stage-dark"><img class="logo-art" style="max-width:420px" src="public/brand/pufo-logo-dark-bg.svg" alt="PUFO horizontal wordmark, dark-background version" /></div>
+    </div>
+    <div class="s-eyebrow" style="margin-bottom:0.5rem;">Stacked lockup</div>
+    <p style="font-size:0.9rem;color:rgba(18,16,20,0.72);margin-bottom:0.75rem;">PU over FO. Square and portrait spaces: the phone hero, social posts and share images, box lids, round stickers.</p>
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div class="logo-stage"><img class="logo-art" style="max-width:240px" src="public/brand/pufo-logo-stacked.svg" alt="PUFO stacked lockup, light-background version" /></div>
+      <div class="logo-stage-dark"><img class="logo-art" style="max-width:240px" src="public/brand/pufo-logo-stacked-dark-bg.svg" alt="PUFO stacked lockup, dark-background version" /></div>
+    </div>
+    <div class="s-eyebrow" style="margin-bottom:0.5rem;">Symbol</div>
+    <p style="font-size:0.9rem;color:rgba(18,16,20,0.72);margin-bottom:0.75rem;">U over O. The smallest spaces: browser tab and app icons, social avatars, seals, stamps and embossing.</p>
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div class="logo-stage"><img class="logo-art" style="max-width:110px" src="public/brand/pufo-symbol.svg" alt="PUFO symbol, light-background version" /></div>
+      <div class="logo-stage-dark"><img class="logo-art" style="max-width:110px" src="public/brand/pufo-symbol-dark-bg.svg" alt="PUFO symbol, dark-background version" /></div>
+    </div>
+    <p style="font-size:0.8rem;color:rgba(18,16,20,0.72);margin:-1rem 0 2rem;">Originals: the official vector SVGs in assets/brand-source/. Cropped SVGs for the site in public/brand/, and for designers and printers in design/logo/ and print/logo/. Rebuild both with <code>npm run build:brand</code>.</p>
+
+    <div class="three-col" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <h3>The artwork</h3>
+        <p>An illustrated wordmark: a hot-pink <strong>PU</strong> (#FF2E93) with a mouse peeking round the P, and <strong>FO</strong> with a cat peeking out of the F. FO is black on light backgrounds and white on dark ones. It comes in three lockups (above): pick the one that fits the space, never squash or stretch one into another shape. Where the artwork won’t fit or read (small labels, marquees, the hero headline), set <strong>PUFO</strong> in uppercase Syne 800 as the text wordmark. Never redraw the mouse or cat.</p>
+      </div>
+      <div class="card">
+        <h3>Clear space</h3>
+        <p>Minimum clear space = the height of the mouse's ears on all sides (the symbol: half the height of the U). Minimum size on screen: wordmark 20px tall; symbol 16px tall. Below that, use the symbol.</p>
+      </div>
+      <div class="card">
+        <h3>Don't do</h3>
+        <p>No recolouring beyond the light and dark versions. No rotation, outlines or drop-shadows. Never separate the mouse or cat from their letters. No gradients on the letterforms.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Where the logo can sit</h3>
+      <p style="margin-bottom:0.75rem;">The pink PU needs a background it can stand out from.</p>
+      <div>
+        <span class="logo-chip"><i style="background:var(--paper)"></i>Light version on Paper</span>
+        <span class="logo-chip"><i style="background:var(--beige)"></i>Beige</span>
+        <span class="logo-chip"><i style="background:var(--lime)"></i>Lime</span>
+        <span class="logo-chip"><i style="background:var(--yellow)"></i>Yellow</span>
+        <span class="logo-chip"><i style="background:var(--ink)"></i>Dark version on Ink</span>
+      </div>
+      <p style="margin-top:0.5rem;"><strong>Never</strong> on Pink, Bubblegum, Coral, Cyan, Violet or Blue: the PU sinks into them (1.0–1.9:1). On those fields, place the logo on a Paper arch or panel instead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 — COLOUR SYSTEM
+     ============================================================ -->
+<section id="colour" style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">04</div><div><div class="s-eyebrow">Colour system</div><div class="chapter-title">Pop Doodle palette</div></div></div>
+
+    <div style="background:var(--pink);color:var(--ink);border-radius:20px;padding:2rem;margin-bottom:2rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;background:var(--lime);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;"></div>
+      <svg class="doodle" style="right:6%;top:12%;width:44px;" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 29.5 17.5 44 18.5 32.5 28 36.5 43 24 34.5 11 43.5 15.5 28.5 4 18.5 18.5 17Z" stroke="#121014" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:0.75rem;position:relative;">Screen, print and filament</div>
+      <div style="font-family:var(--ff-display);font-weight:800;font-size:clamp(2rem,5vw,4rem);letter-spacing:-0.06em;margin-bottom:0.5rem;position:relative;">Loud, on purpose.</div>
+      <p style="max-width:60ch;line-height:1.65;position:relative;">Flat, saturated blocks, black linework and colour that looks drawn by hand. The same brights run through the site, the print files and the robots themselves: choose filament that matches a swatch below (lime, hot pink, violet, cyan, yellow, orange) and check it against the swatch in daylight before a batch. A robot should look like it walked off the website.</p>
+    </div>
+
+    <div class="s-eyebrow" style="margin-bottom:1rem;">Brights · flat fills, always</div>
+    <div class="swatch-grid" style="margin-bottom:2rem;">
+      <div class="swatch"><div class="swatch-color" style="background:#B7F013;"></div><div class="swatch-info"><div class="swatch-name">Lime</div><div class="swatch-hex">#B7F013</div><div class="swatch-pantone">Signature · hero, ribbon</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FF2E93;"></div><div class="swatch-info"><div class="swatch-name">Hot Pink</div><div class="swatch-hex">#FF2E93</div><div class="swatch-pantone">Logo PU · arches, badges</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#6D3DEB;"></div><div class="swatch-info"><div class="swatch-name">Violet</div><div class="swatch-hex">#6D3DEB</div><div class="swatch-pantone">Big moments · paper text</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1ED4EC;"></div><div class="swatch-info"><div class="swatch-name">Cyan</div><div class="swatch-hex">#1ED4EC</div><div class="swatch-pantone">Layer by layer · fresh</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FFE02E;"></div><div class="swatch-info"><div class="swatch-name">Yellow</div><div class="swatch-hex">#FFE02E</div><div class="swatch-pantone">Company pillar</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FF8A1F;"></div><div class="swatch-info"><div class="swatch-name">Orange</div><div class="swatch-hex">#FF8A1F</div><div class="swatch-pantone">Earn with PUFO</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F4745A;"></div><div class="swatch-info"><div class="swatch-name">Coral</div><div class="swatch-hex">#F4745A</div><div class="swatch-pantone">Warm product tone</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1DB256;"></div><div class="swatch-info"><div class="swatch-name">Green</div><div class="swatch-hex">#1DB256</div><div class="swatch-pantone">Delivered · product tone</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F48FD6;"></div><div class="swatch-info"><div class="swatch-name">Bubblegum</div><div class="swatch-hex">#F48FD6</div><div class="swatch-pantone">Craft pillar · soft pop</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#3348FF;"></div><div class="swatch-info"><div class="swatch-name">Blue</div><div class="swatch-hex">#3348FF</div><div class="swatch-pantone">Focus ring · accents</div></div></div>
+    </div>
+
+    <div class="s-eyebrow" style="margin-bottom:1rem;">Base, tints &amp; anchor</div>
+    <div class="swatch-grid" style="margin-bottom:1rem;">
+      <div class="swatch"><div class="swatch-color" style="background:#F2F0EA;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Paper</div><div class="swatch-hex">#F2F0EA</div><div class="swatch-pantone">Page base</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F5E6C4;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Beige</div><div class="swatch-hex">#F5E6C4</div><div class="swatch-pantone">Quiet feature bands</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E2E0DA;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Grey</div><div class="swatch-hex">#E2E0DA</div><div class="swatch-pantone">Neutral states</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#121014;"></div><div class="swatch-info"><div class="swatch-name">Ink</div><div class="swatch-hex">#121014</div><div class="swatch-pantone">Text · linework · buttons</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E3FA9E;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Lime Soft</div><div class="swatch-hex">#E3FA9E</div><div class="swatch-pantone">Notices · pending</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FFC6E2;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Pink Soft</div><div class="swatch-hex">#FFC6E2</div><div class="swatch-pantone">Packed status · Made by her note</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B5F0F8;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Cyan Soft</div><div class="swatch-hex">#B5F0F8</div><div class="swatch-pantone">Confirmed status</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#D8CBFF;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Violet Soft</div><div class="swatch-hex">#D8CBFF</div><div class="swatch-pantone">Shipped · table heads</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FCCABB;box-shadow:inset 0 0 0 1px rgba(18,16,20,0.08);"></div><div class="swatch-info"><div class="swatch-name">Coral Soft</div><div class="swatch-hex">#FCCABB</div><div class="swatch-pantone">Cancelled · errors bg</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B3134F;"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#B3134F</div><div class="swatch-pantone">Error text only</div></div></div>
+    </div>
+    <p style="font-size:0.8rem;color:rgba(18,16,20,0.72);margin-bottom:2rem;">Hex values are sRGB screen colours sampled from the moodboard. They have no Pantone references yet. Before a print run, choose the nearest Pantone matches (the lime, pink and orange may need fluorescent PMS inks to stay this bright) and proof them physically.</p>
+
+    <div class="rule"></div>
+    <div class="s-eyebrow" style="margin-bottom:1.5rem;">How the colours play together</div>
+    <div class="three-col">
+      <div class="card">
+        <h3>Clash on purpose</h3>
+        <p>The moodboard pairs opposites: lime against hot pink, violet against lime, cyan against pink. Put a bright block on a bright field and let them fight a little. That friction is the fun.</p>
+        <div class="colour-theory-row"><div class="ct-swatch" style="background:#B7F013;"></div><div class="ct-swatch" style="background:#FF2E93;"></div><div class="ct-swatch" style="background:#6D3DEB;"></div><div class="ct-swatch" style="background:#1ED4EC;"></div></div>
+      </div>
+      <div class="card">
+        <h3>Black holds it together</h3>
+        <p>Ink is the linework: buttons, type, sparkles, stars and sunbursts. However many brights are on screen, the ink doodles make them read as one hand-drawn family.</p>
+        <div class="colour-theory-row"><div class="ct-swatch" style="background:#121014;"></div><span style="font-size:0.75rem;color:rgba(18,16,20,0.72);">+ any bright</span></div>
+      </div>
+      <div class="card">
+        <h3>Paper lets it breathe</h3>
+        <p>Between loud blocks, the page returns to Paper. One flat bright block per section, never a gradient. When in doubt, add Paper, not another colour.</p>
+        <div class="colour-theory-row"><div class="ct-swatch" style="background:#F2F0EA;"></div><div class="ct-swatch" style="background:#F5E6C4;"></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <div class="s-eyebrow" style="margin-bottom:1rem;">Semantic colour roles · as built on pufo.in</div>
+      <table>
+        <thead><tr><th>Role</th><th>Colour</th><th>Hex</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Page base</td><td>Paper</td><td style="font-family:monospace;">#F2F0EA</td><td>Background, space between blocks</td></tr>
+          <tr><td>Signature</td><td>Lime</td><td style="font-family:monospace;">#B7F013</td><td>Home hero, ribbon marquee, active admin item, cart hover</td></tr>
+          <tr><td>Arches &amp; badges</td><td>Hot Pink</td><td style="font-family:monospace;">#FF2E93</td><td>Arch frames, hero blob, product badges, cart count</td></tr>
+          <tr><td>Big moments</td><td>Violet</td><td style="font-family:monospace;">#6D3DEB</td><td>Brand-promise block, Earn hero, hero ribbon, charts — always with Paper text</td></tr>
+          <tr><td>How it's made</td><td>Cyan</td><td style="font-family:monospace;">#1ED4EC</td><td>The "layer by layer" band</td></tr>
+          <tr><td>Pillars</td><td>Lime · Bubblegum · Yellow</td><td style="font-family:monospace;">#B7F013 · #F48FD6 · #FFE02E</td><td>Play · Craft · Company cards</td></tr>
+          <tr><td>Celebration</td><td>Orange</td><td style="font-family:monospace;">#FF8A1F</td><td>Earn with PUFO band</td></tr>
+          <tr><td>Made by her</td><td>Yellow</td><td style="font-family:monospace;">#FFE02E</td><td>Crochet subsection in corporate gifting · Pink Soft note on its products</td></tr>
+          <tr><td>Quiet bands</td><td>Beige</td><td style="font-family:monospace;">#F5E6C4</td><td>Corporate gifting band</td></tr>
+          <tr><td>Structure</td><td>Ink</td><td style="font-family:monospace;">#121014</td><td>Text, buttons, footer, checkout summary, doodle linework</td></tr>
+          <tr><td>Focus</td><td>Blue</td><td style="font-family:monospace;">#3348FF</td><td>Keyboard focus ring (5.2:1 on Paper)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <div class="s-eyebrow" style="margin-bottom:1rem;">Product tones — flat fill + contrasting blob</div>
+      <table>
+        <thead><tr><th>Tone key</th><th>Fill</th><th>Blob accent</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td>sky</td><td>Cyan #1ED4EC</td><td>Blue #3348FF</td><td>Bolt, Thank-You Trio</td></tr>
+          <tr><td>salmon</td><td>Coral #F4745A</td><td>Yellow #FFE02E</td><td>Chomp, Onboarding Kit</td></tr>
+          <tr><td>lavender</td><td>Violet #6D3DEB</td><td>Lime #B7F013</td><td>Cable Critter, Team Unwind Box</td></tr>
+          <tr><td>mint</td><td>Green #1DB256</td><td>Lime #B7F013</td><td>Bitsy &amp; Byte, Sprout</td></tr>
+          <tr><td>sun</td><td>Yellow #FFE02E</td><td>Hot Pink #FF2E93</td><td>Pip, Desk Glow Box</td></tr>
+          <tr><td>orchid</td><td>Bubblegum #F48FD6</td><td>Violet #6D3DEB</td><td>Nova, Bouquet Box</td></tr>
+          <tr><td>blush</td><td>Hot Pink #FF2E93</td><td>Orange #FF8A1F</td><td>Mini Robot Keychain, Keepsake Box</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:rgba(18,16,20,0.72);margin-top:0.75rem;">Tone keys are stored on each product, so their names stay the same even though the colours changed. The admin product form labels them by their new colours.</p>
+    </div>
+
+    <div class="two-col" style="margin-top:2rem;">
+      <div class="card">
+        <h3>Accessibility rules</h3>
+        <p>Brights take <strong>Ink</strong> text: 14.0:1 on Lime, 14.4:1 Yellow, 10.5:1 Cyan, 8.8:1 Bubblegum, 8.0:1 Orange, 6.8:1 Coral and Green, 5.5:1 Hot Pink. <strong>Violet and Blue take Paper text</strong> (5.2:1), never Ink (3.2:1). Ink at 72% is for light fills only; on Pink, Coral and dark blocks use full-strength text. Lime on Violet (4.4:1) is for big display numbers only. Error text is #B3134F (5.9:1 on Paper). Brights are never text colours on Paper.</p>
+      </div>
+      <div class="card">
+        <h3>Joy, not noise</h3>
+        <p>One flat bright block per screen height, with Paper around it. Doodles go in open space, never over body text. On phones, move or drop doodles rather than let them touch words. Loud colour, calm layout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     05 — TYPOGRAPHY
+     ============================================================ -->
+<section id="type">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">05</div><div><div class="s-eyebrow">Typography system</div><div class="chapter-title">Three-voice system</div></div></div>
+
+    <div class="type-row">
+      <div class="type-meta">Voice 1 · Syne ExtraBold 800 · Display / Logo / Headlines</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,8vw,7rem);letter-spacing:-0.06em;line-height:0.9;">PUFO<br/>joy.</div>
+      <div style="margin-top:1rem;color:rgba(18,16,20,0.72);font-size:0.875rem;">Used for: logo wordmark, all section headlines, robot and product names, large display numerals. Never in lowercase for the brand name.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">Voice 2 · Fraunces Light Italic 300 · Editorial / Emotional / Subheads</div>
+      <div style="font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(2rem,5vw,4rem);line-height:1.15;">"Look after it — it's yours now."</div>
+      <div style="margin-top:1rem;color:rgba(18,16,20,0.72);font-size:0.875rem;">Used for: the brand promise, hero subheadings, robot moods on name cards, hero creative text. Always italic, always light weight. Carries the warmth.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">Voice 3 · Dancing Script Bold 700 · In-creative / Handwritten moment</div>
+      <div style="font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.5rem,6vw,5rem);line-height:1.1;">Xo</div>
+      <div style="margin-top:1rem;color:rgba(18,16,20,0.72);font-size:0.875rem;">Used for: the "Xo" sign-off, label sign-offs, in-creative emotional accent. Sparingly. One instance per composition. This is the brand's signature.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">Body · DM Sans 300–500 · UI / Body / Labels</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.65;max-width:58ch;">DM Sans sets the rational, readable backbone of the brand. At 300 it breathes; at 400 it anchors; at 500 it directs. Used for all product copy, navigation, form labels, and functional UI text. Never uses decorative ligatures or tight tracking for body text.</div>
+      <div style="margin-top:1rem;color:rgba(18,16,20,0.72);font-size:0.875rem;">Uppercase 500 + 0.12–0.22em tracking = eyebrow labels and navigation items.</div>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <div class="s-eyebrow" style="margin-bottom:1rem;">Type scale</div>
+      <table>
+        <thead><tr><th>Step</th><th>Min size</th><th>Max size</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>–1</td><td>0.75rem</td><td>0.875rem</td><td>Eyebrows, labels, nav, badges</td></tr>
+          <tr><td>0</td><td>0.875rem</td><td>1rem</td><td>Body text, product descriptions</td></tr>
+          <tr><td>1</td><td>1.125rem</td><td>1.375rem</td><td>Product names, feature card headings</td></tr>
+          <tr><td>2</td><td>1.375rem</td><td>1.875rem</td><td>Section subheads, newsletter h3</td></tr>
+          <tr><td>3</td><td>1.75rem</td><td>2.625rem</td><td>Editorial subheads, brand promise</td></tr>
+          <tr><td>4</td><td>2.25rem</td><td>3.75rem</td><td>Section headlines (sec-h)</td></tr>
+          <tr><td>5</td><td>2.875rem</td><td>5.5rem</td><td>Hero wordmark, cover display</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <div class="s-eyebrow" style="margin-bottom:1rem;">Readability rules · from the September 2026 typography audit</div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Contrast floor</h3>
+          <p>Secondary text is never lighter than Ink at 72% on light backgrounds, or Paper at 78% on Ink. On Violet, Pink and Coral, text is full strength. Lighter "whisper" greys looked elegant but failed WCAG AA (2.9–3.4:1) across eyebrows, tags and footers. Don't dim text with <code>opacity</code> — set its colour.</p>
+        </div>
+        <div class="card">
+          <h3>Syne needs room</h3>
+          <p>Syne 800 is very wide. Product cards are never narrower than 240px, so names sit on one or two lines, never one word per line. Headlines use balanced wrapping (<code>text-wrap: balance</code>), and product-page titles cap at 2.75rem.</p>
+        </div>
+        <div class="card">
+          <h3>Load only what you use</h3>
+          <p>Web weights: Syne 700/800, Fraunces 300 italic, Dancing Script 700, DM Sans 300–600. Never request a weight that isn't loaded (e.g. DM Sans 700); the browser fakes it and the letterforms smear.</p>
+        </div>
+        <div class="card">
+          <h3>Labels are DM Sans</h3>
+          <p>Small uppercase labels (eyebrows, footer headings, form labels) are DM Sans 500 at 0.75rem or larger with 0.12–0.22em tracking. Syne appears small only in the ribbon marquee, where its width is the point.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 — GRID & LAYOUT
+     ============================================================ -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">06</div><div><div class="s-eyebrow">Grid &amp; layout</div><div class="chapter-title">8px base · Multi-format grids</div></div></div>
+
+    <div class="two-col">
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:0.75rem;">Digital — 12 column</div>
+        <div class="grid-demo">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(18,16,20,0.72);margin-bottom:1rem;">1040px max · 24px gutters</div>
+          <div class="grid-row">
+            <div class="grid-col active"></div><div class="grid-col active"></div><div class="grid-col active"></div>
+            <div class="grid-col gutter"></div>
+            <div class="grid-col active"></div><div class="grid-col active"></div><div class="grid-col active"></div>
+            <div class="grid-col gutter"></div>
+            <div class="grid-col active"></div><div class="grid-col active"></div><div class="grid-col active"></div>
+            <div class="grid-col active"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-col active" style="flex:3;opacity:0.4;"></div>
+            <div class="grid-col gutter"></div>
+            <div class="grid-col active" style="flex:9;opacity:0.4;"></div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.875rem;color:rgba(18,16,20,0.72);">12-column fluid grid. Cards: auto-fit minmax(240px, 1fr). All spacing multiples of 8px. Hero: full-bleed.</p>
+        <p style="margin-top:0.75rem;font-size:0.875rem;color:rgba(18,16,20,0.72);"><strong>Reading column.</strong> Long text (category "About" sections, story, help) is left-aligned and capped at 62 characters per line. Section blocks, bands and divider rules span the full container, the same width as the product grid, so a narrow text column reads as deliberate rather than drifting left.</p>
+      </div>
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:0.75rem;">Print — A5 · 6 column</div>
+        <div class="grid-demo">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(18,16,20,0.72);margin-bottom:1rem;">148 × 210mm · 8mm margins</div>
+          <div class="grid-row">
+            <div class="grid-col active"></div><div class="grid-col active"></div><div class="grid-col active"></div>
+            <div class="grid-col active"></div><div class="grid-col active"></div><div class="grid-col active"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-col active" style="flex:2;opacity:0.4;"></div>
+            <div class="grid-col active" style="flex:4;opacity:0.4;"></div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.875rem;color:rgba(18,16,20,0.72);">6-column A5 for cards, inserts, stickers. Safe zone 4mm from bleed. Composition grid: 2+4 or 3+3 split.</p>
+
+        <div style="margin-top:1.5rem;">
+          <div class="s-eyebrow" style="margin-bottom:0.75rem;">Name card — A7 (74×105mm) · 4 column</div>
+          <div class="grid-demo">
+            <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(18,16,20,0.72);margin-bottom:1rem;">74mm wide · 4mm margins</div>
+            <div class="grid-row">
+              <div class="grid-col active"></div><div class="grid-col active"></div>
+              <div class="grid-col active"></div><div class="grid-col active"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 — DESIGN PRINCIPLES
+     ============================================================ -->
+<section id="principles">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">07</div><div><div class="s-eyebrow">Design principles</div><div class="chapter-title">11 principles applied to PUFO</div></div></div>
+
+    <div class="three-col">
+      <div class="card"><h3>01 Alignment</h3><p>Every element anchors to the 8px grid or a column edge. Centred layouts only in hero and emotional quote contexts. Left-align body content for readable scanning.</p></div>
+      <div class="card"><h3>02 Contrast</h3><p>Ink (#121014) on Paper (#F2F0EA) gives 16.6:1 (WCAG AAA). Every bright keeps Ink text at 5.5:1 or better; Violet and Blue take Paper text at 5.2:1. Colour alone never carries functional information.</p></div>
+      <div class="card"><h3>03 Balance</h3><p>Asymmetric balance preferred (1.1fr + 0.9fr two-column layouts). The heavier text column balances the lighter image panel visually without feeling stiff.</p></div>
+      <div class="card"><h3>04 Hierarchy</h3><p>Display (Syne 800) → Editorial (Fraunces 300i) → Body (DM Sans 400) → Label (DM Sans 500 uppercase). Size and weight always reinforce reading order.</p></div>
+      <div class="card"><h3>05 White space</h3><p>Min section padding: 64px. Min card padding: 24px. The space between elements is as intentional as the elements themselves.</p></div>
+      <div class="card"><h3>06 Proportion</h3><p>8-unit base grid. Product cards: 4:3 image ratio. Name cards: A7. A5 creatives: √2 proportion. All shapes relate to each other through a shared module.</p></div>
+      <div class="card"><h3>07 Repetition</h3><p>Pill shapes, arch frames, ink doodles (sparkles, stars, sunbursts, scribble underlines), the "Xo" sign-off, the brand eyebrow and the three-pillar structure repeat across every touchpoint.</p></div>
+      <div class="card"><h3>08 Rhythm</h3><p>Section cadence: eyebrow → display headline → editorial subhead → body → CTA. Ribbon marquee creates literal visual rhythm. Spacing multiples of 8 create implicit beat.</p></div>
+      <div class="card"><h3>09 Emphasis</h3><p>One dominant element per layout zone. In hero: the wordmark. In cards: the product name. On name cards: the robot's name in Syne. Emphasis is earned — not everywhere at once.</p></div>
+      <div class="card"><h3>10 Proximity</h3><p>Tag + name + description + price are grouped within 4px–8px. Section groups separated by 48px+. The closer elements are, the more related they are.</p></div>
+      <div class="card"><h3>11 Unity</h3><p>Pop Doodle palette + Syne 800 + 8px grid + pills &amp; doodles + three-pillar copy = the unified language. Any touchpoint using all five elements is recognisably PUFO.</p></div>
+      <div class="card" style="background:var(--ink);color:var(--paper);border-color:transparent;"><h3 style="color:var(--paper);">+ Movement</h3><p style="color:rgba(242,240,234,0.78);">The hero ribbon draws itself in once on load, the lime marquee scrolls, and cards lift 4px on hover. Motion switches off for people who set "reduce motion". Motion is earned.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 — VISUAL MOTIFS
+     ============================================================ -->
+<section id="motifs" style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">08</div><div><div class="s-eyebrow">Visual motifs</div><div class="chapter-title">Pills · Doodles · Arch · Xo</div></div></div>
+
+    <div class="two-col">
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:1rem;">Composition grammar</div>
+        <div class="comp-demo" style="background:var(--lime);">
+          <span style="position:absolute;background:var(--pink);border-radius:100px;width:12px;height:22px;left:8%;top:10%;"></span>
+          <span style="position:absolute;background:var(--violet);border-radius:100px;width:12px;height:22px;left:16%;top:18%;"></span>
+          <span style="position:absolute;background:var(--orange);border-radius:100px;width:10px;height:18px;right:12%;top:12%;"></span>
+          <div style="position:absolute;width:200px;height:200px;background:var(--pink);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;bottom:-50px;right:-50px;"></div>
+          <svg class="doodle" style="left:0;right:0;bottom:0;width:100%;height:45%;" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><path d="M-40 330 C 90 360 170 250 250 230 C 340 208 380 300 320 330 C 260 360 230 250 310 180 C 400 100 520 170 560 250 C 600 330 700 330 720 250 C 740 170 660 130 640 190 C 620 250 720 300 820 250 C 930 195 960 90 1060 110 C 1140 126 1150 210 1240 190" stroke="#6D3DEB" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="doodle" style="right:18%;top:26%;width:26px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#121014"/></svg>
+          <svg class="doodle" style="left:10%;top:36%;width:52px;" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M43.0 32.0L61.0 32.0M44.6 38.1L58.1 44.6M38.9 40.6L50.1 54.7M35.1 45.6L38.5 60.3M29.6 42.7L25.5 60.3M23.3 42.9L13.9 54.7M22.1 36.8L5.9 44.6M18.0 32.0L3.0 32.0M22.1 27.2L5.9 19.4M23.3 21.1L13.9 9.3M29.6 21.3L25.5 3.7M35.1 18.4L38.5 3.7M38.9 23.4L50.1 9.3M44.6 25.9L58.1 19.4" stroke="#FF2E93" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <div class="comp-demo-inner" style="padding:2rem;">
+            <div style="font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:0.5rem;">PUFO</div>
+            <div style="font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:1.75rem;line-height:1.3;margin-bottom:0.75rem;">"say <span class="scribble">hello<svg class="scribble-line" viewBox="0 0 200 20" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 13C40 5 78 15 116 8S178 12 197 6M20 17C70 11 130 16 180 12" stroke="#FF2E93" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span> to Bolt."</div>
+            <div style="font-family:'Dancing Script',cursive;font-size:2.5rem;">Xo</div>
+          </div>
+        </div>
+        <div class="s-eyebrow" style="margin:1.5rem 0 0;">The doodle set · src/components/Doodles.tsx</div>
+        <div class="doodle-specimen"><div><svg class="doodle" style="" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><path d="M-40 330 C 90 360 170 250 250 230 C 340 208 380 300 320 330 C 260 360 230 250 310 180 C 400 100 520 170 560 250 C 600 330 700 330 720 250 C 740 170 660 130 640 190 C 620 250 720 300 820 250 C 930 195 960 90 1060 110 C 1140 126 1150 210 1240 190" stroke="#6D3DEB" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>Ribbon</div><div><svg class="doodle" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#121014"/></svg>Sparkle</div><div><svg class="doodle" style="" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 29.5 17.5 44 18.5 32.5 28 36.5 43 24 34.5 11 43.5 15.5 28.5 4 18.5 18.5 17Z" stroke="#121014" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Star</div><div><svg class="doodle" style="" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M43.0 32.0L61.0 32.0M44.6 38.1L58.1 44.6M38.9 40.6L50.1 54.7M35.1 45.6L38.5 60.3M29.6 42.7L25.5 60.3M23.3 42.9L13.9 54.7M22.1 36.8L5.9 44.6M18.0 32.0L3.0 32.0M22.1 27.2L5.9 19.4M23.3 21.1L13.9 9.3M29.6 21.3L25.5 3.7M35.1 18.4L38.5 3.7M38.9 23.4L50.1 9.3M44.6 25.9L58.1 19.4" stroke="#FF2E93" stroke-width="3.5" stroke-linecap="round"/></svg>Sunburst</div><div><svg class="doodle" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 33C40 25 78 35 116 28S178 32 197 26M20 37C70 31 130 36 180 32" stroke="#FF2E93" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>Scribble</div></div>
+      </div>
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:0.75rem;">Motif elements</div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Pill shapes</h3>
+          <p>Solid pills in Pink, Violet, Orange and Cyan, 2–4 per creative, scattered in the upper register. They echo the brand's product language: small, rounded, collectable.</p>
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Doodles</h3>
+          <p>Hand-drawn marks from the moodboard. The <strong>looping ribbon</strong> is a thick flat stroke that crosses behind the type (one per composition). <strong>Sparkles, stars and sunbursts</strong> are Ink or one bright, placed in open space. The <strong>scribble underline</strong> goes under one key word per headline; a loose <strong>word circle</strong> can replace it.</p>
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Characters &amp; mixed-media marks</h3>
+          <p>Two families live in <code>src/components/Characters.tsx</code>. <strong>Teen-talk characters</strong> are flat colour with no outline, and all their personality comes from ink line details: <em>Wiggle</em> (a worm with curly hair) and <em>Peek</em> (a one-eyed blob) both enter from an edge, so their bodies are cut off; only place them against a block or page edge. <em>Robo</em> (a chunky robot with an antenna and a waving arm, the face of the robot range), <em>Drop</em> (a water droplet), <em>Bubbles</em> (a bubble cluster), <em>Starry</em> (a chunky star) and <em>Noodle</em> (hangs down from a top edge) complete the cast. The full-bodied ones can stand anywhere. <strong>Mixed-media marks</strong> are a flat neon fill with a thick ink outline: spiky stars with an offset ink shadow, paint splashes with a white flick, a lightbulb, speech bubbles ("hello, you!", "beep boop!"), curly arrows, emphasis marks and grid-paper patches. Use one or two characters or marks per section, in open space. They never sit on text; on narrow screens, move them or hide the small ones. Characters may overlap an arch corner, never its words.</p>
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Sticker pack</h3>
+          <p>A second, looser family of vector stickers lives in <code>design/doodles/stickers/</code> (all colours snapped to the palette). <strong>Squiggles</strong> (loops, zigzags, waves, springs), <strong>marks</strong> (swoosh arrows, shine lines), <strong>pow bursts</strong> (plain, spiky, sparks, halftone), <strong>faces</strong> (smug, sweet, grin, grumpy, surprised, bashful, worried: drop onto any flat shape to make a new character) and eight <strong>characters</strong>: <em>Shouty</em> (megaphone, for sharing and referrals), <em>Puff</em> (open arms, for welcomes), <em>Drizzle</em> (a wandering cloud), <em>Bean</em> (reading), <em>Fret</em> (the worried one, for questions and help), <em>Gloop</em>, <em>Jelly</em> (curious, for "hmm?" moments) and <em>Ribbit</em> (hands on hips, waiting). Same rules as the cast above: open space only, one or two per section, never on text. Pow bursts can hold a single short word set in Syne ExtraBold.</p>
+          <img src="design/doodles/stickers/pufo-sticker-sheet.svg" alt="The PUFO sticker pack: squiggles, marks, pow bursts, faces and characters" style="width:100%;height:auto;margin-top:0.75rem;border-radius:12px;">
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Organic blob</h3>
+          <p>A solid blob (border-radius: 67% 33% 41% 59% / 47% 63% 37% 53%) in a colour that clashes with the field, anchored lower-right. One per composition.</p>
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Arch frame</h3>
+          <p>Arch top border-radius (50% 50% 0 0 / 30%): a flat bright arch on a quiet field, or a Paper arch on a bright field. It is the doorway the character steps through.</p>
+        </div>
+        <div class="card">
+          <h3>Xo sign-off</h3>
+          <p>Dancing Script Bold 700 in every composition. Always the last element. One instance per creative. This is the brand's emotional full stop.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     09 — VOICE & TONE
+     ============================================================ -->
+<section id="voice">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">09</div><div><div class="s-eyebrow">Voice &amp; tone</div><div class="chapter-title">How PUFO speaks</div></div></div>
+
+    <div style="margin-bottom:2rem;">
+      <table>
+        <thead><tr><th>Situation</th><th>Tone</th><th>Example</th><th>Never say</th></tr></thead>
+        <tbody>
+          <tr><td>Product description</td><td>Warm · Specific · Tactile</td><td>"A tiny desk robot with a big wave and an even bigger grin."</td><td>"This amazing product will change your life!"</td></tr>
+          <tr><td>Gift copy</td><td>Thoughtful · Personal · Understated</td><td>"Gifts your team will actually keep."</td><td>"The perfect gift for everyone!"</td></tr>
+          <tr><td>CTA / Action</td><td>Inviting · Not urgent</td><td>"Meet the robots" / "Adopt a robot"</td><td>"BUY NOW · LIMITED TIME OFFER"</td></tr>
+          <tr><td>Brand promise</td><td>Warm · Proud · Playful</td><td>"Look after it — it's yours now."</td><td>"The ultimate must-have gadget!"</td></tr>
+          <tr><td>Error / Empty state</td><td>Warm · Human · Helpful</td><td>"Your cart is empty. A robot is waiting to be adopted."</td><td>"No items found. Error 0 results."</td></tr>
+          <tr><td>Order confirmation</td><td>Joyful · Specific · Signed</td><td>"It's on its way. Joy, given shape. Xo"</td><td>"Your order #12345 has been processed."</td></tr>
+          <tr><td>Made by her</td><td>Plain · Exact · Proud</td><td>"Made by her. Includes crochet flowers made by single mothers and rural women in India, helping them become independent."</td><td>"Every purchase changes a life!" or any figure that isn't confirmed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>We do</h3>
+        <p>Specific, tactile language. Second-person warmth ("you"). Short sentences that land. Characters with names and moods. Honest maker detail (layer lines, PLA, hand finishing). Real, not performed joy.</p>
+      </div>
+      <div class="card">
+        <h3>We don't</h3>
+        <p>Superlatives. Urgency tactics (limited time, only X left unless true). Hollow affirmations. Corporate voice. Overuse of exclamation marks. Generic gifting language ("the perfect gift for everyone"). Eco claims: PUFO is not sold on sustainability.</p>
+      </div>
+      <div class="card">
+        <h3>The Xo test</h3>
+        <p>Before publishing any brand copy, ask: does this deserve the Xo? If the copy is warm, specific, and earns the sign-off — it's PUFO. If it doesn't, it's not done yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 — COMPOSITION RULES
+     ============================================================ -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">10</div><div><div class="s-eyebrow">Composition rules</div><div class="chapter-title">The replicable creative grammar</div></div></div>
+
+    <div class="two-col">
+      <div>
+        <p style="font-size:1.1rem;color:rgba(18,16,20,0.72);line-height:1.65;margin-bottom:2rem;">Every PUFO creative, from a name card to a robot box to a social post, is built from the same five-layer grammar. The grammar ensures brand recognition without rigidity.</p>
+        <div class="principle" style="border-color:var(--lime);"><h4>Layer 1 — Field</h4><p>One flat bright from the palette. Never a gradient. Paper or Beige when the creative needs to be quiet.</p></div>
+        <div class="principle" style="border-color:var(--pink);"><h4>Layer 2 — Pills</h4><p>2–4 solid pills in Pink, Violet, Orange or Cyan, scattered in the upper register.</p></div>
+        <div class="principle" style="border-color:var(--violet);"><h4>Layer 3 — Blob + ribbon</h4><p>One blob that clashes with the field, lower-right. Optionally one looping ribbon crossing behind the type.</p></div>
+        <div class="principle" style="border-color:var(--cyan);"><h4>Layer 4 — Type composition</h4><p>Eyebrow (DM Sans uppercase) → Display (Syne 800) → Editorial (Fraunces italic) → Sign-off (Dancing Script Xo). Ink type; Paper type on Violet or Blue. A scribble underline on the key word.</p></div>
+        <div class="principle" style="border-color:var(--yellow);"><h4>Layer 5 — Arch, doodles, Xo</h4><p>Arch frame on the product. One or two ink doodles (sparkle, star, sunburst) in open space beside it. Xo last. These mark every PUFO creative as finished and signed.</p></div>
+      </div>
+      <div>
+        <div style="border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--cyan);position:relative;display:flex;align-items:center;justify-content:center;">
+          <span style="position:absolute;background:var(--pink);border-radius:100px;width:12px;height:22px;left:9%;top:9%;"></span>
+          <span style="position:absolute;background:var(--violet);border-radius:100px;width:12px;height:22px;left:18%;top:6%;"></span>
+          <span style="position:absolute;background:var(--orange);border-radius:100px;width:12px;height:22px;right:12%;top:11%;"></span>
+          <div style="position:absolute;width:170px;height:170px;background:var(--yellow);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;bottom:-40px;right:-40px;"></div>
+          <svg class="doodle" style="left:0;right:0;bottom:6%;width:100%;height:36%;" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><path d="M-40 330 C 90 360 170 250 250 230 C 340 208 380 300 320 330 C 260 360 230 250 310 180 C 400 100 520 170 560 250 C 600 330 700 330 720 250 C 740 170 660 130 640 190 C 620 250 720 300 820 250 C 930 195 960 90 1060 110 C 1140 126 1150 210 1240 190" stroke="#FF2E93" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="doodle" style="right:14%;top:24%;width:36px;" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 29.5 17.5 44 18.5 32.5 28 36.5 43 24 34.5 11 43.5 15.5 28.5 4 18.5 18.5 17Z" stroke="#121014" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <svg class="doodle" style="left:14%;top:30%;width:22px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#121014"/></svg>
+          <div style="text-align:center;position:relative;z-index:2;padding:2rem;">
+            <div style="font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:0.5rem;">PUFO</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:2.5rem;letter-spacing:-0.06em;line-height:0.95;margin-bottom:0.5rem;"><span class="scribble">hello<svg class="scribble-line" viewBox="0 0 200 20" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 13C40 5 78 15 116 8S178 12 197 6M20 17C70 11 130 16 180 12" stroke="#FF2E93" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span><br/>bolt.</div>
+            <div style="font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:1rem;line-height:1.4;margin-bottom:1rem;">"look after it."</div>
+            <div style="font-family:'Dancing Script',cursive;font-size:2.2rem;">Xo</div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.8rem;color:rgba(18,16,20,0.72);text-align:center;">↑ Live composition demo, all 5 layers present</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 — THE ROBOTS
+     ============================================================ -->
+<section id="robots">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">11</div><div><div class="s-eyebrow">The robots</div><div class="chapter-title">Product art · Photography · Name card</div></div></div>
+
+    <p style="font-size:1.1rem;color:rgba(18,16,20,0.72);line-height:1.65;margin-bottom:2rem;max-width:62ch;">Every robot is a character first and a product second. It has a name, a mood and a colour pair from the product tones (chapter 04), and it appears the same way everywhere: on the site, in photos, on its box and on its name card.</p>
+
+    <div class="s-eyebrow" style="margin-bottom:1rem;">Each robot owns a tone pair</div>
+    <div class="four-col" style="margin-bottom:2rem;">
+      <div style="text-align:center;">
+        <div class="mockup-frame" style="background:var(--cyan);position:relative;overflow:hidden;">
+          <div style="position:absolute;width:55%;aspect-ratio:1;background:var(--blue);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;right:-18%;bottom:-24%;"></div>
+          <img src="design/doodles/colours/robo-paper.svg" alt="" style="width:58%;height:auto;position:relative;z-index:1;" />
+        </div>
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.75rem;color:rgba(18,16,20,0.72);">Bolt · sky</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="mockup-frame" style="background:var(--yellow);position:relative;overflow:hidden;">
+          <div style="position:absolute;width:55%;aspect-ratio:1;background:var(--pink);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;right:-18%;bottom:-24%;"></div>
+          <img src="design/doodles/colours/robo-paper.svg" alt="" style="width:58%;height:auto;position:relative;z-index:1;" />
+        </div>
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.75rem;color:rgba(18,16,20,0.72);">Pip · sun</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="mockup-frame" style="background:var(--bubblegum);position:relative;overflow:hidden;">
+          <div style="position:absolute;width:55%;aspect-ratio:1;background:var(--violet);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;right:-18%;bottom:-24%;"></div>
+          <img src="design/doodles/colours/robo-lime.svg" alt="" style="width:58%;height:auto;position:relative;z-index:1;" />
+        </div>
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.75rem;color:rgba(18,16,20,0.72);">Nova · orchid</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="mockup-frame" style="background:var(--green);position:relative;overflow:hidden;">
+          <div style="position:absolute;width:55%;aspect-ratio:1;background:var(--lime);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;right:-18%;bottom:-24%;"></div>
+          <img src="design/doodles/colours/robo-yellow.svg" alt="" style="width:58%;height:auto;position:relative;z-index:1;" />
+        </div>
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.75rem;color:rgba(18,16,20,0.72);">Bitsy &amp; Byte · mint</div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;color:rgba(18,16,20,0.72);margin:-1rem 0 2rem;">Until a robot is photographed, the site shows its tone pair as an arch label with the robot's name (<code>ProductArt</code>). Robo stands in for the robots here until real product shots exist.</p>
+
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div class="card">
+        <h3>Photography</h3>
+        <p><strong>One flat bright behind every robot</strong>, taken from its tone pair: a painted board or coloured card, never a gradient or a white seamless. Soft daylight from the side, so the print lines catch the light. <strong>Show the scale</strong> with something everyone knows, like a laptop edge, a mug or a hand. <strong>One close-up per robot</strong> that shows the layer lines: they are the fingerprint, not a flaw to retouch away. Lifestyle shots sit on a real desk next to a keyboard, a plant or a notebook. Keep one robot as the hero of each frame.</p>
+      </div>
+      <div class="card">
+        <h3>Don't</h3>
+        <p>Render robots in fake 3D or AI imagery and present it as the product. Smooth away the print lines. Shoot on black or grey (the brand never goes moody). Crowd a frame with the whole crew unless it's a "meet the crew" shot. Stage robots near water or hot surfaces.</p>
+      </div>
+    </div>
+
+    <div class="s-eyebrow" style="margin-bottom:1rem;">Name card · A7, in every robot box</div>
+    <div style="max-width:340px;">
+      <div style="background:var(--cyan);border-radius:16px;padding:1.75rem 1.5rem;position:relative;overflow:hidden;aspect-ratio:74/105;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="position:absolute;width:150px;height:150px;background:var(--blue);border-radius:67% 33% 41% 59% / 47% 63% 37% 53%;bottom:-40px;right:-40px;"></div>
+        <img src="design/doodles/colours/robo-paper.svg" alt="" style="position:absolute;width:42%;right:8%;bottom:10%;z-index:1;" />
+        <div style="position:relative;z-index:2;">
+          <div style="font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;">PUFO · meet</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:2.6rem;letter-spacing:-0.06em;line-height:0.95;margin-top:0.4rem;">Bolt.</div>
+          <div style="font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:1rem;line-height:1.35;margin-top:0.6rem;max-width:16ch;">Waves a lot. Means it every time.</div>
+        </div>
+        <div style="position:relative;z-index:2;font-size:0.65rem;line-height:1.5;">
+          Printed 20·10·2026<br/>Look after it — it's yours now.
+          <div style="font-family:'Dancing Script',cursive;font-size:1.8rem;line-height:1;">Xo</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;color:rgba(18,16,20,0.72);margin-top:0.75rem;">Front: name, a one-line mood, the print date, the promise and Xo, on the robot's tone pair. Back: care (keep away from water and heat) and contact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     12 — PACKAGING SYSTEM
+     ============================================================ -->
+<section id="packaging" style="background:#fff;">
+  <div class="container">
+    <div class="chapter"><div class="chapter-num">12</div><div><div class="s-eyebrow">Packaging system</div><div class="chapter-title">Robot box · Name card · Mailer</div></div></div>
+
+    <div class="two-col">
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:1rem;">Robot packaging · proposed</div>
+        <div class="pack-stack" style="margin-bottom:2rem;">
+          <div class="pack-layer" style="background:var(--lime-soft);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Robot box</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Kraft or Paper box · tone-colour band · robot name in Syne · Robo character · Xo</span>
+          </div>
+          <div class="pack-layer" style="background:var(--pink-soft);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Name card (A7)</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Name · mood · print date · "look after it" · Xo</span>
+          </div>
+          <div class="pack-layer" style="background:var(--grey);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Safety line</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Material · electronics and care line · contact</span>
+          </div>
+        </div>
+
+        </div>
+      <div>
+        <div class="s-eyebrow" style="margin-bottom:1rem;">Packaging hierarchy</div>
+        <div class="pack-stack">
+          <div class="pack-layer" style="background:var(--violet-soft);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Outer: Gift mailer box</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Paper base, lime ribbon print</span>
+          </div>
+          <div class="pack-layer" style="background:var(--pink-soft);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Tissue wrap</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Lime or Hot Pink</span>
+          </div>
+          <div class="pack-layer" style="background:var(--lime-soft);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Product: Robot box or gift box</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">Robot in crinkle paper; gift boxes as packed</span>
+          </div>
+          <div class="pack-layer" style="background:var(--pink);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Gift note card (A6)</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">The customer's gift note, handwritten · Xo</span>
+          </div>
+          <div class="pack-layer" style="background:var(--cyan);">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">Sticker seal</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:rgba(18,16,20,0.72);">PUFO logo · light version on Paper</span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;" class="card">
+          <h3>Print specification</h3>
+          <p>Boxes, name cards and stickers: CMYK offset or digital. Match each bright to its nearest Pantone spot (fluorescent inks for lime, pink and orange) and proof before production runs. Minimum font size: 6pt; DM Sans 7pt minimum for small print. Paper: 120gsm gloss or soft-touch matte laminate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bb-footer">
+  <svg class="doodle" style="left:6%;top:18%;width:72px;" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M43.0 32.0L61.0 32.0M44.6 38.1L58.1 44.6M38.9 40.6L50.1 54.7M35.1 45.6L38.5 60.3M29.6 42.7L25.5 60.3M23.3 42.9L13.9 54.7M22.1 36.8L5.9 44.6M18.0 32.0L3.0 32.0M22.1 27.2L5.9 19.4M23.3 21.1L13.9 9.3M29.6 21.3L25.5 3.7M35.1 18.4L38.5 3.7M38.9 23.4L50.1 9.3M44.6 25.9L58.1 19.4" stroke="#B7F013" stroke-width="3.5" stroke-linecap="round"/></svg>
+  <svg class="doodle" style="right:8%;bottom:20%;width:48px;" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 29.5 17.5 44 18.5 32.5 28 36.5 43 24 34.5 11 43.5 15.5 28.5 4 18.5 18.5 17Z" stroke="#FF2E93" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <img class="bb-footer-mark" src="public/brand/pufo-logo-dark-bg.svg" alt="PUFO" style="position:relative;z-index:2;" />
+  <div style="font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:1.3rem;margin-bottom:1rem;position:relative;z-index:2;">"Every PUFO is sketched, printed layer by layer and finished by hand, so a little joy can sit on your desk. Look after it — it's yours now."</div>
+  <div class="bb-footer-xo" style="position:relative;z-index:2;">Xo</div>
+  <div class="bb-footer-line" style="position:relative;z-index:2;">Pop Doodle · Robots Edition · 2026 · Play · Craft · Company</div>
+</footer>
+
+</body>
+</html>
